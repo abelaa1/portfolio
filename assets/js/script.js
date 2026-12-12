@@ -1,159 +1,147 @@
 'use strict';
 
+document.documentElement.classList.add('js');
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
+/* ---------- nav: highlight the section in view ---------- */
+const navLinks = document.querySelectorAll('[data-nav-link]');
+const setActive = id => navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+const sectionIds = ['experience', 'projects', 'contact'];
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sectionIds.forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
+window.addEventListener('scroll', () => { if (window.scrollY < 120) setActive('top'); }, { passive: true });
 
-
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
+/* ---------- typing effect ---------- */
+const typed = document.querySelector('[data-typed]');
+if (typed && !reduceMotion) {
+  const words = JSON.parse(typed.dataset.words);
+  let w = 0, i = 0, deleting = false;
+  const tick = () => {
+    const word = words[w];
+    typed.textContent = word.slice(0, i);
+    if (!deleting && i === word.length) { deleting = true; return setTimeout(tick, 1800); }
+    if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; }
+    i += deleting ? -1 : 1;
+    setTimeout(tick, deleting ? 35 : 70);
+  };
+  setTimeout(tick, 600);
 }
 
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
+/* ---------- counter ---------- */
+const animateCount = el => {
+  const target = Number(el.dataset.count);
+  if (reduceMotion) { el.textContent = target; return; }
+  const start = performance.now(), duration = 1400;
+  const step = now => {
+    const p = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  el.textContent = 0;
+  requestAnimationFrame(step);
+};
 
-  testimonialsItem[i].addEventListener("click", function () {
-
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-    testimonialsModalFunc();
-
+/* ---------- reveal on scroll ---------- */
+const tiles = [...document.querySelectorAll('.reveal')];
+const revealObserver = new IntersectionObserver(entries => {
+  let batch = 0;
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const delay = reduceMotion ? 0 : batch++ * 0.07;
+    el.style.setProperty('--delay', `${delay}s`);
+    el.classList.add('visible');
+    el.querySelectorAll('[data-count]').forEach(animateCount);
+    revealObserver.unobserve(el);
+    // hand the tile back to its normal hover transitions once it has settled
+    setTimeout(() => {
+      el.classList.remove('reveal', 'visible');
+      el.style.removeProperty('--delay');
+    }, reduceMotion ? 0 : (delay + 0.9) * 1000);
   });
+}, { threshold: 0.12 });
+tiles.forEach(el => revealObserver.observe(el));
 
-}
-
-// add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
-
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
+/* ---------- project tiles: spotlight + tilt ---------- */
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty('--mx', `${x}px`);
+    card.style.setProperty('--my', `${y}px`);
+    if (reduceMotion || card.classList.contains('reveal')) return;
+    const rx = ((y / r.height) - 0.5) * -6;
+    const ry = ((x / r.width) - 0.5) * 6;
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
   });
-}
+  card.addEventListener('pointerleave', () => {
+    card.style.transform = '';
+    card.style.removeProperty('--mx');
+    card.style.removeProperty('--my');
+  });
+});
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
+/* ---------- crimson network background ---------- */
+(() => {
+  const canvas = document.getElementById('network-bg');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const mouse = { x: -9999, y: -9999 };
+  let nodes = [], w = 0, h = 0;
 
-const filterFunc = function (selectedValue) {
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(Math.floor((w * h) / 16000), 110);
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.6,
+    }));
+  };
 
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
+  const LINK = 140;
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const n of nodes) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+      const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120 && d > 0) { n.x += dx / d * 0.8; n.y += dy / d * 0.8; }
     }
-
-  }
-
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
-  });
-
-}
-
-
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
-
-  });
-}
-
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          const alpha = (1 - d / LINK) * 0.45;
+          const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+          g.addColorStop(0, `rgba(204,0,0,${alpha})`);
+          g.addColorStop(1, `rgba(153,0,0,${alpha})`);
+          ctx.strokeStyle = g; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
       }
+      ctx.fillStyle = 'rgba(214,214,214,0.6)';
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
     }
+    if (!reduceMotion) requestAnimationFrame(draw);
+  };
 
-  });
-}
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  resize();
+  draw();
+})();
+
+/* ---------- footer year ---------- */
+const year = document.querySelector('[data-year]');
+if (year) year.textContent = new Date().getFullYear();

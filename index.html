@@ -3,853 +3,208 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abel Aguilar - Portfolio</title>
+  <title>Abel Aguilar - Software Engineer</title>
+  <meta name="description" content="Abel Aguilar, software engineer at Google on the Data Manager front-end team. M.S. Computer Science (Machine Learning), Georgia Tech.">
+  <meta property="og:title" content="Abel Aguilar - Software Engineer">
+  <meta property="og:description" content="Software engineer at Google, building the front end of Data Manager.">
+  <meta property="og:image" content="./assets/images/my-avatar.png">
+  <meta name="theme-color" content="#121212">
 
-  <!--
-    - favicon
-  -->
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
 
-  <!--
-    - #MAIN
-  -->
+  <canvas id="network-bg" aria-hidden="true"></canvas>
 
-  <main>
+  <div class="page">
 
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Abel Aguilar" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Abel Aguilar">Abel Aguilar</h1>
-
-          <p class="title">Software Engineer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:aguilarabel165@gmail.com" class="contact-link">aguilarabel165@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+18053047347" class="contact-link">+1 (805) 304-7347</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1999-08-02">August 2, 1999</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Los Angeles, California, USA</address>
-            </div>
-
-          </li>
-
+    <header class="header">
+      <a href="#top" class="brand">Abel Aguilar</a>
+      <nav aria-label="Main">
+        <ul class="nav-pills">
+          <li><a href="#top" class="active" data-nav-link>Home</a></li>
+          <li><a href="#experience" data-nav-link>Experience</a></li>
+          <li><a href="#projects" data-nav-link>Projects</a></li>
+          <li><a href="#contact" data-nav-link>Contact</a></li>
         </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-        </ul>
-
       </nav>
+    </header>
 
+    <main id="top" class="bento">
 
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            Professional / Education Overview
+      <!-- intro -->
+      <section class="tile tile-intro span-2 row-2 reveal">
+        <img src="./assets/images/my-avatar.png" alt="Abel Aguilar" class="avatar" width="112" height="112">
+        <div class="intro-copy">
+          <h1>Hi, I'm Abel.</h1>
+          <p class="typed-line">
+            <span class="visually-hidden">I build Data Manager's front end at Google, web interfaces in Dart and Java, AI-first with agents in Antigravity, machine learning projects and solutions on Google Cloud.</span>
+            <span aria-hidden="true">I build <span data-typed
+                data-words='["Data Manager&#39;s front end at Google.","web interfaces in Dart and Java.","AI-first, with agents in Antigravity.","machine learning projects.","solutions on Google Cloud."]'>Data Manager's front end at Google.</span><span class="caret"></span></span>
           </p>
-          <p>
-            I am a results-driven and client-focused solutions engineer with 3+ years of experience
-            designing, developing, and deploying innovative solutions within the Google advertising
-            ecosystem as a Customer Solutions Engineer. Proven ability to bridge the gap between complex
-            technical concepts and non-technical stakeholders, consistently exceeding client expectations.
-            I recently completed a Master's degree in Computer Science with a specialization in Machine
-            Learning at the Georgia Institute of Technology. I also hold a Bachelor of Science degree in
-            Electrical and Computer Engineering from the University of Southern California, with a minor in
-            Cybersecurity. I am currently seeking opportunities to leverage my advanced technical skills and
-            passion for cutting-edge technology to contribute to impactful solutions at Google.
-            Prior experience includes a role as a Technical Solutions Engineer at Google, specializing in
-            network troubleshooting and cloud infrastructure.
-          </p>
-
-          <p>
-            Current Role
-          </p>
-          <p>
-            As a Customer Solution Engineer since October 2023, I've been the primary technical contact for
-            advertiser clients, designing and delivering solutions for their unique advertising needs. This
-            involves everything from meeting with clients to understand their challenges, to developing and
-            implementing solutions using various coding languages and frameworks like Python, Apps
-            Script, JavaScript, and BigQuery. I'm responsible for managing the entire project lifecycle, from
-            initial discovery to final delivery, ensuring projects meet deadlines and adhere to documentation
-            standards. A key part of my role is making complex technical concepts accessible to
-            non-technical clients. I build all solutions on Google
-            Cloud Platform, provide ongoing support, and eventually transfer ownership to the client's
-            internal engineering teams
-          </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg
-                " alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Software Development</h4>
-
-                <p class="service-item-text">
-                  I specialize in creating efficient, scalable software solutions tailored to meet unique business needs. With expertise in various programming languages and development frameworks, I deliver high-quality Backend Code focused on performance and reliability.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="ML Projects icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Cloud Solutions</h4>
-
-                <p class="service-item-text">
-                  I design and implement cloud-based architectures that are flexible, secure, and cost-efficient. With a focus on scalability and optimization, I help businesses harness the full potential of cloud technologies for better performance and resource management.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Machine Learning/Artificial Intelligence</h4>
-
-                <p class="service-item-text">
-                  I implement advanced machine learning and AI models to solve complex problems and enhance decision-making processes. From data analysis to model deployment, I leverage cutting-edge techniques to bring intelligent systems to life.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">User Experience</h4>
-
-                <p class="service-item-text">
-                  I focus on creating intuitive and seamless user experiences that prioritize usability and accessibility. By understanding user needs and behaviors, I design interfaces that are both aesthetically pleasing and easy to navigate, ensuring satisfaction and engagement.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-          </section>
-
+          <p class="lede">Software engineer at Google and an AI-first developer, building the front end of Data Manager. Five years at Google, an M.S. in machine learning, and a soft spot for clean interfaces.</p>
+          <div class="actions">
+            <a href="#projects" class="btn btn-primary">See projects</a>
+            <a href="#experience" class="btn">Experience</a>
+          </div>
         </div>
+      </section>
 
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Los%20Angeles+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
+      <!-- now -->
+      <section class="tile tile-now span-2 reveal">
+        <span class="now-label"><span class="pulse" aria-hidden="true"></span>Now · since April 2026</span>
+        <h2>Software Engineer, Data Manager</h2>
+        <p>Since April 2026 I've been a Software Engineer at Google on the Data Manager front-end team. I build the web interface advertisers use to connect their first-party data, from sources like BigQuery, CRMs and file uploads, and use it across Google Ads, Search Ads 360 and Campaign Manager 360.</p>
+        <p>I'm an AI-first developer: most of my day-to-day engineering happens with AI agents in Antigravity, Google's agent-first IDE, alongside Dart and Java. After years of building custom solutions for Google's advertiser clients, I now work on the product side.</p>
+      </section>
 
+      <!-- stack -->
+      <section class="tile reveal">
+        <span class="label">Works in</span>
+        <ul class="chips">
+          <li>Dart</li>
+          <li>Java</li>
+          <li>AI-first with Antigravity</li>
+          <li>Google Cloud</li>
+          <li>Python</li>
+          <li>BigQuery</li>
+        </ul>
+      </section>
 
-        <!--
-          - clients
-        -->
+      <!-- years -->
+      <section class="tile tile-stat reveal">
+        <span class="label">At Google for</span>
+        <div class="stat"><span data-count="5">5</span>+ yrs</div>
+        <span class="label">Based in Los Angeles</span>
+      </section>
 
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Experience/Education</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+      <!-- experience -->
+      <section id="experience" class="tile span-2 reveal">
+        <h2 class="tile-title">Experience</h2>
+        <ul class="rows">
+          <li>
+            <div>
+              <h3>Software Engineer</h3>
+              <p>Google · Data Manager front end</p>
             </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Georgia Institute of Technology</h4>
-
-              <span>2023 — 2024</span>
-
-              <p class="timeline-text">
-                Masters in Computer Science: Specialization in Machine Learning.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">University of Southern California</h4>
-
-              <span>2017 — 2021</span>
-
-              <p class="timeline-text">
-                Bachelor of Science In Electrical Engineer
-              </p>
-              <p class="timeline-text">
-                Minor: Applied Computer Security
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+            <span class="when">2026 to now</span>
+          </li>
+          <li>
+            <div>
+              <h3>Customer Solutions Engineer</h3>
+              <p>Google · Built solutions on Google Cloud for advertiser clients</p>
             </div>
+            <span class="when">2023 to 2026</span>
+          </li>
+          <li>
+            <div>
+              <h3>Network Technical Solutions Engineer</h3>
+              <p>Google · Google Cloud networking</p>
+            </div>
+            <span class="when">2021 to 2023</span>
+          </li>
+          <li>
+            <div>
+              <h3>Engineering intern</h3>
+              <p>Walt Disney Imagineering · Universal Creative</p>
+            </div>
+            <span class="when">2019</span>
+          </li>
+        </ul>
+      </section>
 
-            <h3 class="h3">Experience</h3>
-          </div>
+      <!-- education -->
+      <section class="tile span-2 reveal">
+        <h2 class="tile-title">Education</h2>
+        <ul class="rows">
+          <li>
+            <div>
+              <h3>M.S. Computer Science, Machine Learning</h3>
+              <p>Georgia Institute of Technology</p>
+            </div>
+            <span class="when">2023 to 2024</span>
+          </li>
+          <li>
+            <div>
+              <h3>B.S. Electrical Engineering</h3>
+              <p>University of Southern California</p>
+            </div>
+            <span class="when">2017 to 2021</span>
+          </li>
+        </ul>
+      </section>
 
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Google - Customer Solutions Engineer</h4>
-
-              <span>Oct 2023 — Present</span>
-
-              <p class="timeline-text">
-                As a Customer Solution Engineer, I specialize in developing customized solutions to address complex advertising needs, working directly with clients to gather requirements, deliver scalable solutions,
-                and ensure long-term sustainability. My role involves leading full-lifecycle engineering projects, adhering to best practices in design documentation, and maintaining code readability standards.
-                Proficient in Python 3, Apps Script, JavaScript, and BigQuery, I create innovative solutions on the Google Cloud Platform, such as a novel DV360 reporting tool that calculates a Unique Reach Overlap 
-                metric and a dynamic ad-serving system integrating regional inventory data. I have streamlined client operations by automating reporting processes and provided post-deployment support, troubleshooting, 
-                and knowledge transfer to ensure project success. My expertise lies in translating technical complexities into clear, actionable solutions, delivering results that exceed client expectations.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Google - Network Technical Solutions Engineer</h4>
-
-              <span>June 2021 — Oct 2023</span>
-
-              <p class="timeline-text">
-                As a Technical Solutions Engineer specializing in networking for Google Cloud Products, I supported some of Google Cloud's largest customers by troubleshooting and resolving over 200 high-priority 
-                issues related to networking and connectivity. My expertise included VPC Networking, Cloud NAT, and GKE, where I collaborated with customers to optimize configurations and ensure seamless integration 
-                with GCP services. I contributed to improving the GCP experience by reporting bugs, suggesting feature enhancements, and developing internal documentation and playbooks. Additionally, I conducted 
-                technical interviews for prospective engineers, evaluating candidates on coding skills, role-specific knowledge, and Google’s core competencies. My focus was on delivering exceptional support, 
-                fostering customer success, and driving product improvements.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Walt Disney Imagineering - Show Control Systems Intern</h4>
-
-              <span>May 2019 — Aug 2019</span>
-
-              <p class="timeline-text">
-                As a Show Control Systems Intern at Walt Disney Imagineering, I contributed to the development and maintenance of animatronics for a new Disneyland ride. My responsibilities included tuning 
-                Elmo-driven motors, testing and implementing an updated emergency stop (ESTOP) system, and assisting with the installation and troubleshooting of animatronics figures. I also coordinated an 
-                inventory system of over 500 items using Asset Panda software, streamlining asset tracking processes. Additionally, I supported the team on various internal projects, further enhancing 
-                the reliability and functionality of the ride's show control systems.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Universal Creative - Controls Engineering Intern</h4>
-
-              <span>Feb 2019 — May 2019</span>
-
-              <p class="timeline-text">
-                As a Controls Engineering Intern at Universal Creative, I developed automation tools to enhance team efficiency and streamline workflows. I created a Python script and Jupyter Notebook
-                that reduced a 4-hour documentation process to just 5 minutes, significantly improving productivity. Additionally, I designed a Slack bot that generated a series of documents directly 
-                from a master Excel spreadsheet through messaging, simplifying collaboration and information sharing. I also supported the Creative Team on various internal projects, contributing to 
-                the success of engineering initiatives.
-
-            </li>
-
-          </ol>
-
-        </section>
-
+      <!-- projects -->
+      <article id="projects" class="tile project reveal" data-tilt>
+        <span class="label">Website · API</span>
+        <h3>Brain App</h3>
+        <div class="links">
+          <a href="https://abelaa1.github.io/brainapp/" target="_blank" rel="noopener">Live site</a>
+          <a href="https://github.com/abelaa1/brainapp" target="_blank" rel="noopener">Code</a>
+          <a href="https://github.com/abelaa1/brainapp-api" target="_blank" rel="noopener">API</a>
+        </div>
       </article>
 
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Website</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Backend Code</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>ML Projects</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Website</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Backend Code</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>ML Projects</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="backend code">
-              <a href="https://github.com/abelaa1/portfolio">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-14.jpg" alt="Portfolio" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Portfolio</h3>
-
-                <p class="project-category">Backend Code</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="backend code">
-              <a href="https://github.com/abelaa1/brainapp-api">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-1.jpg" alt="Brain App API Code" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Brain App API Code</h3>
-
-                <p class="project-category">Backend Code</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="backend code">
-              <a href="https://github.com/abelaa1/brainapp">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.png" alt="Brain App Code" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Brain App Code</h3>
-
-                <p class="project-category">Backend Code</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="website">
-              <a href="https://abelaa1.github.io/brainapp/">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.jpg" alt="Brain App Site" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Brain App Site</h3>
-
-                <p class="project-category">Website</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="backend code">
-              <a href="https://github.com/abelaa1/cremeria-limas">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-4.png" alt="Cremeria Limas Code" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Cremeria Limas Code</h3>
-
-                <p class="project-category">Backend Code</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="website">
-              <a href="https://cremerialimas.com/">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="Cremeria Limas Site" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Cremeria Limas Site</h3>
-
-                <p class="project-category">Website</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="backend code">
-              <a href="https://github.com/abelaa1/robofriends">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="Robofriends Code" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Robofriends Code</h3>
-
-                <p class="project-category">Backend Code</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="website">
-              <a href="https://abelaa1.github.io/robofriends/">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="Robofriends Site" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Robofriends Site</h3>
-
-                <p class="project-category">Website</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="ml projects">
-              <a href="https://github.com/abelaa1/ML4T/tree/main/strategy_evaluation">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-8.jpg" alt="Machine Learning for Trading" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Machine Learning for Trading</h3>
-
-                <p class="project-category">ML Projects</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="ml projects">
-              <a href="https://github.com/abelaa1/KBAI/tree/main/RPM-Project-Code">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="Knowledge Based AI" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Knowledge Based AI</h3>
-
-                <p class="project-category">ML Projects</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="ml projects">
-              <a href="https://github.com/abelaa1/MachineLearning/tree/main/A1">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-10.png" alt="Supervised Learning Model Comparison Code" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Supervised Learning Model Comparison Code</h3>
-
-                <p class="project-category">ML Projects</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="ml projects">
-              <a href="https://github.com/abelaa1/MachineLearning/tree/main/A3">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-11.png" alt="Unsupervised Learning Model Comparison Code" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Unsupervised Learning Model Comparison Code</h3>
-
-                <p class="project-category">ML Projects</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="ml projects">
-              <a href="https://github.com/abelaa1/MachineLearning/tree/main/A4">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-12.png" alt="Reinforcement Learning Game AI" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Reinforcement Learning Game AI</h3>
-
-                <p class="project-category">ML Projects</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="ml projects">
-              <a href="https://github.com/abelaa1/DeepLearning">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-13.png" alt="Deep Learning" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Deep Learning</h3>
-
-                <p class="project-category">ML Projects</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
+      <article class="tile project reveal" data-tilt>
+        <span class="label">Website · Backend</span>
+        <h3>Cremeria Limas</h3>
+        <div class="links">
+          <a href="https://cremerialimas.com/" target="_blank" rel="noopener">Live site</a>
+          <a href="https://github.com/abelaa1/cremeria-limas" target="_blank" rel="noopener">Code</a>
+        </div>
       </article>
 
-    </div>
+      <article class="tile project reveal" data-tilt>
+        <span class="label">Website</span>
+        <h3>Robofriends</h3>
+        <div class="links">
+          <a href="https://abelaa1.github.io/robofriends/" target="_blank" rel="noopener">Live site</a>
+          <a href="https://github.com/abelaa1/robofriends" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
 
-  </main>
+      <article class="tile project tile-ml reveal" data-tilt>
+        <span class="label">Machine learning</span>
+        <h3>Six ML projects</h3>
+        <ul class="ml-links">
+          <li><a href="https://github.com/abelaa1/ML4T/tree/main/strategy_evaluation" target="_blank" rel="noopener">ML for Trading</a></li>
+          <li><a href="https://github.com/abelaa1/KBAI/tree/main/RPM-Project-Code" target="_blank" rel="noopener">Knowledge-Based AI</a></li>
+          <li><a href="https://github.com/abelaa1/MachineLearning/tree/main/A1" target="_blank" rel="noopener">Supervised learning</a></li>
+          <li><a href="https://github.com/abelaa1/MachineLearning/tree/main/A3" target="_blank" rel="noopener">Unsupervised learning</a></li>
+          <li><a href="https://github.com/abelaa1/MachineLearning/tree/main/A4" target="_blank" rel="noopener">Reinforcement learning</a></li>
+          <li><a href="https://github.com/abelaa1/DeepLearning" target="_blank" rel="noopener">Deep learning</a></li>
+        </ul>
+      </article>
 
+      <!-- contact -->
+      <section id="contact" class="tile tile-contact span-4 reveal">
+        <div>
+          <h2>Let's build something.</h2>
+          <p>Front-end, data tools or machine learning, I'm glad to hear about it.</p>
+        </div>
+        <div class="actions">
+          <a href="mailto:aguilarabel165@gmail.com" class="btn btn-primary">Email me</a>
+          <a href="https://github.com/abelaa1" target="_blank" rel="noopener" class="btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/aaaguila/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        </div>
+      </section>
 
+    </main>
 
+    <footer class="footer">© <span data-year>2026</span> Abel Aguilar</footer>
 
+  </div>
 
-
-  <!--
-    - custom js link
-  -->
   <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
 </body>
 
