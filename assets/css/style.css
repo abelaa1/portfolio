@@ -166,16 +166,33 @@ h1, h2, h3, p { margin: 0; }
 .tile-stat { justify-content: space-between; }
 .stat { font-weight: 700; font-size: 52px; line-height: 1; }
 
-/* experience + education rows */
-.rows li {
-  display: flex; justify-content: space-between; gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--onyx);
+/* resume */
+.tile-resume { padding: 36px; gap: 18px; }
+.resume-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
+.resume-heading {
+  font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--light-gray); margin-bottom: 14px;
 }
-.rows li:last-child { border-bottom: 0; }
-.rows h3 { font-size: 15px; font-weight: 600; }
-.rows p, .rows .when { font-size: 14px; color: var(--light-gray); }
-.rows .when { white-space: nowrap; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline-item {
+  position: relative;
+  padding: 0 0 26px 26px;
+  border-left: 1px solid var(--jet);
+  margin-left: 5px;
+}
+.timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+.timeline-item::before {
+  content: ""; position: absolute; left: -6px; top: 6px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--crimson); box-shadow: 0 0 0 4px var(--eerie-black);
+}
+.timeline-item:first-child::before { background: var(--crimson-bright); }
+.timeline-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.timeline-head h4 { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.timeline-head .org { font-size: 14px; color: var(--light-gray); }
+.timeline-head .when { font-size: 13px; color: var(--light-gray); white-space: nowrap; }
+.timeline-body { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
+.timeline-body p { font-size: 15px; line-height: 1.7; color: var(--light-gray); }
 
 /* projects */
 .project {
@@ -295,6 +312,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
+  .resume-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .span-4 { grid-column: span 2; }
 }
@@ -303,7 +321,8 @@ h1, h2, h3, p { margin: 0; }
   .span-2, .span-4 { grid-column: auto; }
   .row-2 { grid-row: auto; }
   .intro-copy h1 { font-size: 40px; }
-  .tile-intro, .tile-contact { padding: 28px; }
+  .tile-intro, .tile-contact, .tile-resume { padding: 28px; }
+  .timeline-head { flex-direction: column; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
