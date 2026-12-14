@@ -1,23 +1,36 @@
-#  Abel Aguilar Portfolio
+# Abel Aguilar Portfolio
 
-This is my portfolio website. Here, you can find information about my skills, experience, and projects.
+This is the source for my personal website, live at [abelaguilar.tech](https://abelaguilar.tech).
 
-##  About Me
+I'm a Software Engineer at Google on the Data Manager front-end team, where I build the web interface advertisers use to bring their first-party data into Google Ads, Search Ads 360 and Campaign Manager 360. I'm an AI-first developer: most of my day-to-day engineering happens with AI agents in Antigravity, alongside Dart and Java. Before this I spent five years at Google as a Customer Solutions Engineer and a Network Technical Solutions Engineer. I have an M.S. in Computer Science, specializing in Machine Learning, from Georgia Tech and a B.S. in Electrical Engineering from USC.
 
-I am a results-driven and client-focused solutions engineer with 3+ years of experience designing, developing, and deploying innovative solutions within the Google advertising ecosystem as a Customer Solutions Engineer. Proven ability to bridge the gap between complex technical concepts and non-technical stakeholders, consistently exceeding client expectations. I recently completed a Master's degree in Computer Science with a specialization in Machine Learning at the Georgia Institute of Technology. I also hold a Bachelor of Science degree in Electrical and Computer Engineering from the University of Southern California, with a minor in Cybersecurity. I am currently seeking opportunities to leverage my advanced technical skills and passion for cutting-edge technology to contribute to impactful solutions at Google. Prior experience includes a role as a Technical Solutions Engineer at Google, specializing in network troubleshooting and cloud infrastructure.
+## What's on the site
 
-Current Role
+The site uses a bento grid layout in my crimson and near-black colors.
 
-As a Customer Solution Engineer since October 2023, I've been the primary technical contact for advertiser clients, designing and delivering solutions for their unique advertising needs. This involves everything from meeting with clients to understand their challenges, to developing and implementing solutions using various coding languages and frameworks like Python, Apps Script, JavaScript, and BigQuery. I'm responsible for managing the entire project lifecycle, from initial discovery to final delivery, ensuring projects meet deadlines and adhere to documentation standards. A key part of my role is making complex technical concepts accessible to non-technical clients. I build all solutions on Google Cloud Platform, provide ongoing support, and eventually transfer ownership to the client's internal engineering teams
+* **Home** (`index.html`): an intro, what I'm working on now, the languages and tools I work in, short Experience and Education tiles, a map of Los Angeles, the logos of where I've worked and studied (hover one to see it in color), my projects and a contact section.
+* **Resume** (`resume.html`): my full work history with a paragraph for each role, plus my education.
 
-##  Skills
+## How it's built
 
-* Software Development
-* Cloud Solutions
-* Machine Learning/Artificial Intelligence
-* User Experience
+It's plain HTML, CSS and JavaScript with no framework and no build step.
 
-##  Contact
+* `index.html` and `resume.html` are the two pages.
+* `assets/css/style.css` holds all the styling, including the animations and the responsive layout.
+* `assets/js/script.js` runs the typing headline, the background animation, scroll reveals and the active nav link.
+* `assets/images/` has my avatar, project images and the logos.
+
+To preview it locally, serve the folder and open http://localhost:8000:
+
+```bash
+python3 -m http.server 8000
+```
+
+## Deploying
+
+The site is hosted on GitHub Pages from the `master` branch, and the `CNAME` file points it at abelaguilar.tech. Merging into `master` publishes the change, usually within a minute or two.
+
+## Contact
 
 * Email: aguilarabel165@gmail.com
 * LinkedIn: [LinkedIn profile](https://www.linkedin.com/in/aaaguila/)
