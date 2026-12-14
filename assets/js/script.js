@@ -12,7 +12,9 @@ const sectionObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
 }, { rootMargin: '-45% 0px -50% 0px' });
 sectionIds.forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
-window.addEventListener('scroll', () => { if (window.scrollY < 120) setActive('top'); }, { passive: true });
+if (document.body.dataset.page !== 'resume') {
+  window.addEventListener('scroll', () => { if (window.scrollY < 120) setActive('top'); }, { passive: true });
+}
 
 /* ---------- typing effect ---------- */
 const typed = document.querySelector('[data-typed]');
