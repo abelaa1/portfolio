@@ -166,7 +166,25 @@ h1, h2, h3, p { margin: 0; }
 .tile-stat { justify-content: space-between; }
 .stat { font-weight: 700; font-size: 52px; line-height: 1; }
 
-/* resume */
+/* tile header with a link */
+.tile-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.tile-head .tile-title { margin-bottom: 0; }
+.more-link { font-size: 14px; font-weight: 500; color: var(--white, #fff); text-decoration: underline; text-underline-offset: 3px; }
+.more-link:hover { color: var(--light-gray); }
+
+/* experience + education rows (home) */
+.rows li {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--onyx);
+}
+.rows li:last-child { border-bottom: 0; }
+.rows h3 { font-size: 15px; font-weight: 600; }
+.rows p, .rows .when { font-size: 14px; color: var(--light-gray); }
+.rows .when { white-space: nowrap; }
+
+/* resume page */
+.resume-title { font-weight: 700; font-size: 44px; line-height: 1.1; margin-bottom: 6px; }
 .tile-resume { padding: 36px; gap: 18px; }
 .resume-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
 .resume-heading {
@@ -188,7 +206,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .timeline-item:first-child::before { background: var(--crimson-bright); }
 .timeline-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.timeline-head h4 { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.timeline-head h3 { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .timeline-head .org { font-size: 14px; color: var(--light-gray); }
 .timeline-head .when { font-size: 13px; color: var(--light-gray); white-space: nowrap; }
 .timeline-body { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
